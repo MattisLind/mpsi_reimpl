@@ -12,8 +12,12 @@ Pin compatible dependency versions when adding a reproducible Arduino build.
 Use [the package pin contract](08_pin_mapping.md): use SPI2 for HP and SPI1 for SD,
 disable JTAG while keeping SWD, and leave direct FT inputs without internal pulls.
 Reserve USART1 PA9/PA10 for the four-pin debug header; PA3 senses divided VBUS
-and PB5 controls USB attachment. Use the selected SSD1306 renderer here; the reference's SH1106 constructor is
-for a different panel. The reference's SD uses SPI1, as does this design; SPI2 serves the CPLD/HCT165s.
+and PB5 controls USB attachment. Reuse the reference's 1.3-inch SH1106 128x64 I2C
+panel and U8g2 constructor:
+`U8G2_SH1106_128X64_NONAME_F_HW_I2C display(U8G2_R0, U8X8_PIN_NONE)`.
+Set I2C1 SCL to PB6 and SDA to PB7 before initializing the display. The reference's
+schematic calls its symbol SSD1306, but its README and firmware identify SH1106.
+The reference's SD uses SPI1, as does this design; SPI2 serves the CPLD/HCT165s.
 Pass the dedicated SPI1 instance to SdFat and release PB4 from JTAG for card detect.
 
 | ID | Requirement |
@@ -28,7 +32,7 @@ Pass the dedicated SPI1 instance to SdFat and release PB4 from JTAG for card det
 | FW-008 | Keep HP disabled on handover/file errors and report the failure. A failed unmount or USB drain must never lead to dual ownership. |
 | FW-009 | Sample REQUEST_n before lowering CS and queue every qualified receive word, including transfers used to send responses. CS low clears the request. Rely on timely service/HP handshaking; no CPLD overrun signal is provided. |
 | FW-010 | Prioritize HP service above SD maintenance and OLED work; refresh the OLED in short chunks. |
-| FW-011 | Provide SSD1306 display and debounced up/down/select buttons for role/file selection, write protection, addresses, interrupt selection, physical-tape jobs/progress and MSC. |
+| FW-011 | Provide the same SH1106 128x64 I2C display and U8g2 renderer as source S15, with debounced up/down/select buttons for role/file selection, write protection, addresses, interrupt selection, physical-tape jobs/progress and MSC. |
 | FW-012 | Card removal or media errors shall stop HP service; USB shall report errors rather than successful block operations. |
 | FW-013 | Read and debounce physical card detect; invalidate file/tape state on removal. Automatically reinitialize/rescan on insertion, reread capacity and revalidate paths. Remount local FAT only when local service owns the card; in MSC update raw-media state/capacity and report media change to the host. |
 | FW-014 | Keep protocol-failure recovery simple: report the fault and let the operator power cycle the HP with USB unplugged. No CRC, readback or replay mechanism is required solely for this case. |
@@ -93,9 +97,9 @@ serviced; after asserting ready, retain the data until the next request. Do not
 poll inputs by sending dummy frames while the HP can read the previous response.
 CS rising loads ACK/CFI/SSI after the last SPI edge and the settling guard; there
 is no separate COMMIT pin or data-first/repeat requirement. Configuration uses
-CFG_FRAME to disable HP service while its bits shift. Start HP SPI2 at 9 MHz;
-18 MHz is the MCU's specified ceiling, and the proposed 24 MHz needs resolution
-under issue 028. Give unacknowledged Fast commands prompt service without waiting
+CFG_FRAME to disable HP service while its bits shift. Start HP SPI2 at the accepted
+9 MHz rate and increase only after timing validation under issue 028; 18 MHz is
+the MCU's specified ceiling. Give unacknowledged Fast commands prompt service without waiting
 for display or SD work; the hardware has no overrun monitor or unread-word lock.
 
 The cassette engine has a random-access media abstraction returning OK, BUSY or

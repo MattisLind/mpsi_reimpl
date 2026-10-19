@@ -5,7 +5,7 @@
 Controller decoder selection, direct SPI updates, CS flag strobes, input capture and MSC release.
 [tb/hct165_pair.vhdl](tb/hct165_pair.vhdl) models the two external input registers.
 The bench passes 2,000 checks at each of 9, 18 and 24 MHz SPI, with a 24 MHz,
-one-third-duty-cycle capture clock. Only 9 MHz is the provisional board setting;
+one-third-duty-cycle capture clock. The accepted initial board setting is 9 MHz;
 24 MHz exceeds the STM32F103's specified SPI limit. See issue 028.
 
 The [pin map](../../requirements/08_pin_mapping.md) describes both packages,

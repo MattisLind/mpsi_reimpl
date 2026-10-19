@@ -13,7 +13,7 @@ flowchart LR
     CPLD -->|DI/SI, CFI, SSI: open collector| HP
     MCU <-->|SPI1| SD[microSD at 3.3 V]
     MCU <-->|USB FS MSC| USB[USB-C with USBLC6 protection]
-    MCU -->|I2C| OLED[SSD1306 128x64]
+    MCU -->|I2C| OLED[SH1106 128x64]
     BTN[Up, down, select] --> MCU
 ```
 
@@ -34,6 +34,7 @@ flowchart LR
 | HW-013 | Place CPLD/HCT165s beside the HP connector and reuse its current symbol/footprint; start an unrouted placement for routing review. |
 | HW-014 | Use DECPROMEM-style inline VHDL pin constraints, fixed preassignment, retained JTAG and a pin/net cross-check. |
 | HW-015 | Use USB-C and the source S15 USBLC6 protection circuit, including separate CC pull-downs. |
+| HW-016 | Reuse the source S15 1.3-inch SH1106 128x64 I2C OLED module. J4 uses the same 2.54 mm four-pin header footprint and order: 1=GND, 2=3.3 V, 3=SCL, 4=SDA. Connect SCL/SDA to PB6/PB7; check module mounting and existing pull-ups before routing. |
 
 The CPLD uses 29 logical signal pins: six HP inputs plus the capture clock, reset and
 HP_RUN, four SPI/control inputs, two MCU/input-register outputs, and fourteen

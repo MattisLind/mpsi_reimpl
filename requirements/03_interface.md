@@ -14,7 +14,7 @@
 | SPI-001 | Use MSB-first, 16-bit, full-duplex SPI mode 2 (CPOL=1, CPHA=0). HCT165 and CPLD shift on the trailing rising edge. |
 | SPI-002 | Drive data/status directly from the output shift register. Shift only when the HP handshake permits changing them. Load ACK/CFI/SSI flip-flops on CS rising after the final SPI edge and data-settling guard; do not add an output buffer or separate COMMIT. |
 | SPI-003 | Shift configuration directly into its register, without COMMIT. CFG_FRAME=1 disables HP selection, outputs and capture throughout the update. Firmware normally holds HP_RUN=0 and validates configuration before resuming service. |
-| SPI-004 | Trust STM32 hardware to exchange sixteen bits per transaction. Do not add CPLD bit counting, frame-valid state or frame-length rejection. The proposed 24 MHz SPI rate exceeds the F103's specified 18 MHz limit; establish a rate meeting MCU, HCT165 and CPLD timing in issue 028. |
+| SPI-004 | Trust STM32 hardware to exchange sixteen bits per transaction. Do not add CPLD bit counting, frame-valid state or frame-length rejection. Start SPI2 at the accepted 9 MHz rate; validate MCU, HCT165 and CPLD timing before increasing it under issue 028. The F103's specified ceiling is 18 MHz. |
 
 BUS-002/003 follow [S02](https://madrona.ca/e/HP9830/machine.html#sc);
 BUS-004/005/006 follow the circuit policy in
@@ -160,7 +160,8 @@ clocked load pulse while keeping the same input-load inhibit during transfers.
 The user's speed proposal is 24 MHz SPI (0.667 us per word). ST DS5319 Table 43
 specifies a maximum of 18 MHz, which SPI2 can derive from 36 MHz APB1 with /2;
 a /4 starting rate of 9 MHz takes 1.778 us per word and gives more HCT165 timing
-margin. Use 9 MHz provisionally, then validate any increase in issue 028.
+margin. The user accepts 9 MHz as the initial rate; validate it and any increase
+in issue 028.
 The bench exercises 9, 18 and 24 MHz with an ideal HCT165 model; passing 24 MHz
 simulation does not establish that the MCU or shift registers support that rate.
 The independent PA8 capture clock remains 24 MHz.

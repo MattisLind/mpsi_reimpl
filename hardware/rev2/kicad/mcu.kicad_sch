@@ -3288,7 +3288,7 @@
       (effects
         (font
           (size 1 1))))
-    (property "Value" "SSD1306 OLED"
+    (property "Value" "SH1106 OLED"
       (at 350.52 185.42 0)
       (effects
         (font

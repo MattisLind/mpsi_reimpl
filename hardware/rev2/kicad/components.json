@@ -420,7 +420,7 @@
   },
   {
     "reference": "J4",
-    "value": "SSD1306 OLED",
+    "value": "SH1106 OLED",
     "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
     "nets": {
       "1": "GND",

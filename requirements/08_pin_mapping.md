@@ -20,7 +20,7 @@ CPLD supplies, JTAG and dedicated inputs use [the ATF1504 datasheet](https://ww1
 | Capture clock | PA8 TIM1_CH1 (29) | 24 MHz from 72 MHz timer, PSC=0 ARR=2 CCR1=1. |
 | SD SPI1 | PA4 CS (14), PA5 SCK (15), PA6 MISO (16), PA7 MOSI (17) | Dedicated SPI1; all signals at 3.3 V. |
 | SD detection | PB4 (40) | Active low to ground, 10 kOhm pull-up to 3.3 V; debounce/rescan. |
-| OLED I2C1 | PB6 SCL (42), PB7 SDA (43) | 4.7 kOhm to 3.3 V; check module pull-ups and address. |
+| SH1106 OLED I2C1 | PB6 SCL (42), PB7 SDA (43) | Same 1.3-inch module as S15; 4.7 kOhm to 3.3 V; check module pull-ups and address. |
 | Buttons | PA0 up (10), PA1 down (11), PA2 select (12) | Active low, 10 kOhm pull-ups; software debounce. |
 | USB | PA11 DM (32), PA12 DP (33), PB5 pull-up enable (41), PA3 VBUS sense (13) | PA3 receives the divided voltage, not 5 V. PB5 drives 1.5 kOhm D+ pull-up. |
 | Serial debug | PA9 TX (30), PA10 RX (31) | USART1; J5 order: 1=+3.3 V, 2=TX, 3=RX, 4=GND. 3.3 V UART levels. |
@@ -201,7 +201,12 @@ Keep USB D+/D- together through protection/22 Ohm series resistors to PA11/PA12.
 The board is unrouted; connector orientation, enclosure access, crystal loading
 and production clearances remain open in issue 027.
 
-SPI2 provisionally uses 9 MHz from APB1=36 MHz /4. The proposed 24 MHz SPI is
+J4 connects the same SH1106 128x64 module used by the paper-tape emulator (S15):
+1=GND, 2=3.3 V, 3=SCL, 4=SDA, using the same 2.54 mm four-pin header footprint.
+Its reference schematic's SSD1306 symbol label does not identify the actual
+controller. Use the U8g2 SH1106 constructor documented in 04_firmware.md.
+
+SPI2 starts at the accepted 9 MHz from APB1=36 MHz /4. The proposed 24 MHz SPI is
 above the STM32F103's stated 18 MHz ceiling. Validate HCT165 cascade and MISO
 timing before raising the rate; see issue 028. The PA8 capture clock stays 24 MHz.
 

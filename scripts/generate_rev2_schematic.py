@@ -338,7 +338,7 @@ def main():
         'Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5')
     for idx, net in enumerate(['SD_CS_n','SD_CD_n','SD_DAT1','SD_DAT2'], 7):
         resistor(mcu, 'R'+str(idx), '10k', net, '+3V3', 240+(idx-7)*30, 150)
-    header(mcu, 'J4', 'SSD1306 OLED', ['GND','+3V3','OLED_SCL','OLED_SDA'], 350, 190)
+    header(mcu, 'J4', 'SH1106 OLED', ['GND','+3V3','OLED_SCL','OLED_SDA'], 350, 190)
     resistor(mcu, 'R11', '4.7k', 'OLED_SCL', '+3V3', 255, 195)
     resistor(mcu, 'R12', '4.7k', 'OLED_SDA', '+3V3', 285, 195)
     for idx, (net, name) in enumerate([('BUTTON_UP_n','UP'),('BUTTON_DOWN_n','DOWN'),('BUTTON_SELECT_n','SELECT')], 1):

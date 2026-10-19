@@ -4,7 +4,7 @@ Open [MPSI_REV2.kicad_pro](MPSI_REV2.kicad_pro) in KiCad 10.
 
 The root sheet contains the copied HP connector, ATF1504AS-10JU44, two 74HCT165s,
 JTAG and reset/control pulls. The MCU sheet contains STM32F103CBT6, microSD with
-card detection, OLED/buttons, USART1 debug, SWD, boot jumper and 8 MHz crystal.
+card detection, SH1106 OLED/buttons, USART1 debug, SWD, boot jumper and 8 MHz crystal.
 The USB/power sheet copies the paper-tape project's USB-C/USBLC6 circuit and
 Schottky source isolation, with TLV75533 3.3 V regulation.
 
@@ -23,6 +23,10 @@ The project embeds symbols and supplies portable `Rev2.kicad_sym` and
 angles without changing pad geometry. USB-C symbol/footprint and circuit values
 come from [the paper-tape project](https://github.com/MattisLind/hp21xx_papertape_emulator/tree/06787ada3dd411305c0451a057edc152249f1b82/kicad/hp21xx_papertape_emulator).
 Original projects are untouched.
+
+J4 connects the same 1.3-inch SH1106 128x64 I2C display module as that project,
+using its four-pin 2.54 mm header footprint: GND, 3.3 V, SCL, SDA. Its original
+SSD1306 symbol label is historical; the README and firmware identify SH1106.
 
 The schematic generator uses installed KiCad symbol libraries and local copies
 of that reference schematic/PCB. Its `--reference`, `--reference-pcb` and

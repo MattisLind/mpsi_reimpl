@@ -30,7 +30,8 @@ The report's inconsistent 65/64 macrocell total is recorded in issue 029; do not
 derive free-resource margins from it. Earlier apparent fitting with a disconnected
 TRI enable was rejected; the build-local liberty correction preserves that logic.
 The F103 is specified up to 18 MHz SPI. The 24 MHz run is functional stimulus;
-9 MHz is the provisional board rate pending the MCU/HCT165/CPLD timing budget.
+9 MHz is the accepted initial board rate; its MCU/HCT165/CPLD timing budget
+still needs qualification before increasing it.
 
 The three-sheet KiCad schematic passes ERC with zero violations. Exported nets
 are checked against the MCU/CPLD package map, connector/debug pins, HCT165 word
@@ -76,5 +77,5 @@ of the programmed device. The generated image is a candidate for hardware valida
 Remaining work: reconcile fitter resource accounting and verify the image/device;
 validate capture/SPI timing; resolve bus loading,
 diodes and direct-input startup; finish mechanical review/routing; implement
-Arduino/SdFat/TinyUSB/SSD1306 drivers and Controller jobs; then exercise both
+Arduino/SdFat/TinyUSB/SH1106 drivers and Controller jobs; then exercise both
 modes, cassette operations and file persistence on an actual HP.

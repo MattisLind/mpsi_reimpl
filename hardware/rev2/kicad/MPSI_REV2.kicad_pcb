@@ -9375,7 +9375,7 @@
 				)
 			)
 		)
-		(property "Value" "SSD1306 OLED"
+		(property "Value" "SH1106 OLED"
 			(at 0 10 0)
 			(layer "F.Fab")
 			(uuid "94e08c59-5dce-46f9-af91-272855b69ec4")

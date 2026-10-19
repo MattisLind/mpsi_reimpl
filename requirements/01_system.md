@@ -9,7 +9,7 @@
 | SYS-005 | Shift outgoing data/status into the CPLD and gate them onto the HP bus. | Bus sees valid data before ready flags; all driven pins are low or released. |
 | SYS-006 | Supply selected SD files to the HP and save incoming data to SD. | Real SD file round trips, checksums and error handling; portable byte/tape core first. |
 | SYS-007 | Offer USB MSC access to the entire SD card while HP file service is disabled. | Exclusive card ownership and flush/unmount/remount sequence tested. |
-| SYS-008 | Use a 128x64 SSD1306-compatible I2C OLED and three buttons: up, down, select. | File selection, settings, service state and MSC handover work without a host terminal. |
+| SYS-008 | Use the same 1.3-inch SH1106 128x64 I2C OLED module as the HP21xx paper-tape emulator (S15) and three buttons: up, down, select. | File selection, settings, service state and MSC handover work without a host terminal. |
 | SYS-009 | Keep requirements here and issues in a root document with exactly four columns. | Stable issue numbers; status is `open` or `closed`; response records the resolution. |
 | SYS-010 | Provide synthesizable VHDL and a reproducible test bench based on the referenced HP documentation. Use the user's GHDL/Yosys/Atmel-fitter container to produce JEDEC. | GHDL simulation passes; ATF1504 fitting, pin assignment, timing report and JEDEC generation follow. |
 | SYS-011 | Provide mutually exclusive MPSI Server, Tape Controller and USB MSC roles. Server supplies/captures SD files; Controller uses an HP-resident proxy to read/write the physical cassette; MSC releases every HP output and disables both HP roles. | Mode/dispatcher tests, physical proxy/cassette trials and exclusive SD ownership checks. |
@@ -76,4 +76,10 @@ unread-word protection and overrun logic. Shift config with HP selection masked
 by CFG_FRAME. Data/status come directly from the shift register. Retain Hilpert's
 three flag flip-flops, using CS rising for the CTL end-of-transfer function.
 Firmware schedules SPI around HP busy/ready handshaking. The proposed 24 MHz SPI
-exceeds the F103's 18 MHz specification; start at 9 MHz pending timing work in 028.
+exceeds the F103's 18 MHz specification; the user accepts starting at 9 MHz and
+increasing only if timing validation permits (028).
+
+Display correction accepted 2026-10-09: reuse the paper-tape emulator's 1.3-inch
+SH1106 128x64 I2C panel and U8g2 SH1106 renderer. Its schematic's SSD1306 symbol
+name is a historical label; the README and firmware identify SH1106. J4 uses the
+same four-pin order and 3.3 V supply. Issue 030 records the resolved choice.

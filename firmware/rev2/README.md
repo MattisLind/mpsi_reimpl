@@ -17,5 +17,7 @@ See [the integration contract](../../requirements/04_firmware.md). Callbacks hav
 a host-test implementation only. There is no flashable Arduino STM32 image,
 SdFat driver, USB stack, input queue, OLED driver, TAP backend or image converter
 in this delivery.
+The selected UI uses the paper-tape emulator's 1.3-inch SH1106 128x64 I2C module
+and U8g2 SH1106 renderer on PB6/PB7; the integration contract records the constructor.
 Supply every required callback before init and serialize calls as specified.
 A FAULT needs explicit board recovery; do not reinitialize while USB owns the card.
