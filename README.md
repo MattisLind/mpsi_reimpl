@@ -1,43 +1,34 @@
-# MPSI Rev2
+# HP 9830 MPSI
 
-A new HP 9830 interface based on
-[Brent Hilpert's MPSI](https://madrona.ca/e/HP9830/mpsi/index.html): a 5 V ATF1504AS
-CPLD handles the bus, and an STM32F103CB serves files from a microSD card.
-Two 74HCT165s capture input, separate SPI buses serve the HP link and SD,
-and the paper-tape emulator's 1.3-inch SH1106 128x64 I2C OLED with
-up/down/select buttons controls operation.
+Fresh RP2354B hardware design, started 2026-12-07. The active project is entirely
+in [hardware/kicad](hardware/kicad/README.md). Earlier hardware, firmware,
+software and enclosure drafts have been removed from the working tree; their
+committed versions remain in Git history.
 
-MPSI Server handles paper tape, printer capture and Fast Mode cassette emulation.
-Tape Controller uses an HP-resident MTAPE proxy to read/write the physical drive.
-USB MSC takes exclusive ownership of SD and releases every HP output.
-See [the tape analysis](requirements/07_tape_analysis.md).
+- [Open the KiCad project](hardware/kicad/mpsi.kicad_pro)
+- [Single A3 schematic](hardware/kicad/mpsi.kicad_sch) · [PDF](hardware/kicad/mpsi.pdf)
+- [BOM with LCSC numbers and selection notes](hardware/kicad/bom.csv)
+- [JLCPCB SMT BOM](hardware/kicad/bom_jlcpcb.csv)
+- [Tentative PCB placement](hardware/kicad/mpsi.kicad_pcb)
 
-The current draft includes:
+The design uses an RP2354B with its internal flash, 8 MiB **3.3 V** PSRAM,
+the paper-tape emulator's USB-C connector and full-size SD socket, a Molex
+95501-2441 pendant jack, SWD, BOOTSEL and RESET. Eighteen HP inputs connect
+directly to digital GPIOs. Fourteen 2N7002 open-drain drivers each have a 100 Ω
+gate resistor and a 10 kΩ gate pull-down. A TLV75533PDRVR linear regulator supplies 3.3 V from the HP bus. The SD socket
+has local bulk and bypass capacitors. USB VBUS serves presence detection and
+USB protection.
 
-- [VHDL RTL, handshake bench and container build flow](hardware/rev2/README.md).
-- [STM32/CPLD package pins and tentative placement](requirements/08_pin_mapping.md).
-- [Three-sheet KiCad schematic and unrouted placement](hardware/rev2/kicad/README.md),
-  with the existing HP connector, USB-C protection and PA9/PA10 debug header.
-- [Portable C firmware core](firmware/rev2/README.md).
+The schematic passes ERC and matches the [PCB placement](hardware/kicad/mpsi.kicad_pcb).
+The layout preserves the first board's outline and HP edge connector. Routing is pending.
+See the [validation report](hardware/kicad/review/validation.md) for the current checks.
+The enclosure will follow the example and measurements when supplied.
 
-Start with [requirements](requirements/README.md) and [open issues](open_issues.md).
+## TODO before ordering
 
-```sh
-make test
-```
-
-Requires make, a C11 compiler and either GHDL or the documented Docker image.
-Tests cover bus handshakes, five interrupt choices, GP-only Controller decoding,
-direct configuration updates, unbuffered data, CS-clocked flags, input capture, tape commands
-and exclusive SD/MSC ownership.
-
-The simplified ATF1504 design fits and generates JEDEC with all 29 requested pins,
-JTAG and fourteen open-collector HP outputs. RTL and fitter-emitted functional
-equations each pass 2,000 checks at 9, 18 and 24 MHz SPI. These are zero-delay
-tests; the F103 is specified up to 18 MHz, and 9 MHz is the accepted initial board rate.
-This remains a design draft. Timing, fitter-report accounting, electrical current/rail and power-up validation, PCB routing,
-and Arduino SD/USB/UI/Controller drivers also remain open. The STM32 pin map uses
-PB14/PB10 as direct 5 V tolerant inputs, subject to supply/reset constraints.
-
-Previous files remain in `MPSIBOARD`, `hardware/pld` and `software`.
-The original README is preserved in [docs/legacy_design.md](docs/legacy_design.md).
+- [ ] Verify the HP 9830 I/O edge connector (J1) against the actual machine
+  and the first MPSI board. Fit-check the board in its upside-down installed
+  orientation, and confirm the mating faces, contact numbering direction,
+  pitch and insertion depth. Compare all 50 contacts against the schematic and
+  PCB, especially +5 V on `a21`/`b21` and GND on `b1`/`a22`/`b22`. Record the
+  verified mapping before placing the PCB order. [V1 contact map](hardware/kicad/reference/hp_contacts.json)

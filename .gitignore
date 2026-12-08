@@ -1,6 +1,7 @@
-/build/
+.DS_Store
 __pycache__/
 *.pyc
-/hardware/rev2/kicad/*.kicad_prl
-/hardware/rev2/kicad/~*.lck
-/hardware/rev2/kicad/*-backups/
+*.kicad_prl
+~*.lck
+*-backups/
+*.bak

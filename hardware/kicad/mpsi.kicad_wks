@@ -1,0 +1,6 @@
+(page_layout
+  (setup (textsize 1 1) (linewidth 0.15) (textlinewidth 0.15)
+    (left_margin 5) (right_margin 5) (top_margin 5) (bottom_margin 5))
+  (rect (name "Frame") (start 0 0 ltcorner) (end 0 0 rbcorner) (linewidth 0.15))
+  (tbtext "HP 9830 MPSI / RP2354B | A2 draft | 2026-12-07 | A3 | Sheet 1 / 1"
+    (name "Title") (pos 5 1 lbcorner) (font (size 1 1)) (justify left bottom)))
